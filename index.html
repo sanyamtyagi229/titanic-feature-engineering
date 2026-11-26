@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titanic: Feature Engineering</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #a78bfa;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+    padding: 90px 20px;
+    text-align: center;
+  }
+  header h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; }
+  header p { margin-top: 12px; opacity: 0.9; font-size: 1.1rem; }
+  .badges { margin-top: 24px; }
+  .badge {
+    display: inline-block;
+    margin: 4px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 0.85rem;
+  }
+  main { max-width: 1000px; margin: auto; padding: 48px 20px; }
+  h2 { font-size: 1.6rem; margin: 52px 0 20px; color: var(--accent); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card .icon { font-size: 2rem; }
+  .card h3 { margin: 12px 0 8px; }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+  pre {
+    background: #020617;
+    border-radius: 12px;
+    padding: 18px;
+    overflow-x: auto;
+    margin-top: 12px;
+  }
+  code { font-family: Consolas, "Fira Code", monospace; color: #7dd3fc; font-size: 0.9rem; }
+  .steps { list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 14px 0 14px 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #0f172a;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+  footer { text-align: center; color: var(--muted); padding: 40px 20px; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🚢 Titanic: Feature Engineering</h1>
+  <p>Turning raw passenger records into features a model can learn from.</p>
+  <div class="badges">
+    <span class="badge">Python</span>
+    <span class="badge">pandas</span>
+    <span class="badge">scikit-learn</span>
+    <span class="badge">Jupyter</span>
+  </div>
+</header>
+
+<main>
+  <h2>What's inside</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">🔍</div><h3>Look</h3><p>Explore column types, gaps, and distributions.</p></div>
+    <div class="card"><div class="icon">🩹</div><h3>Fill</h3><p>Handle missing Age and Embarked values.</p></div>
+    <div class="card"><div class="icon">🔢</div><h3>Encode</h3><p>Turn categories like Sex and Embarked into numbers.</p></div>
+    <div class="card"><div class="icon">✨</div><h3>Create</h3><p>Build FamilySize, IsAlone, HasCabin, and Title.</p></div>
+    <div class="card"><div class="icon">🧪</div><h3>Test</h3><p>Compare survival rates and check model scores.</p></div>
+  </div>
+
+  <h2>Example: family size</h2>
+  <pre><code>df['FamilySize'] = df['SibSp'] + df['Parch'] + 1
+df['IsAlone']    = (df['FamilySize'] == 1).astype(int)
+df.groupby('IsAlone')['Survived'].mean()</code></pre>
+
+  <h2>How to explore</h2>
+  <ol class="steps">
+    <li><strong>Open the notebook:</strong> <code>titanic_feature_engineering.ipynb</code></li>
+    <li><strong>Run the cells</strong> from top to bottom.</li>
+    <li><strong>Experiment:</strong> remove a feature and see how the score changes.</li>
+    <li><strong>Build your own:</strong> try <code>FarePerPerson = Fare / FamilySize</code>.</li>
+  </ol>
+</main>
+
+<footer>Built while learning feature engineering · Dataset: Kaggle Titanic</footer>
+
+</body>
+</html>
