@@ -100,6 +100,7 @@ This is a beginner-friendly project on **feature engineering** using the Titanic
 ---
 
 <div align="center">
+### 🌐 [View the live project page](https://sanyamtyagi229.github.io/titanic-feature-engineering/)
 
 ⭐ **If this helped you, give it a star!** ⭐
 
